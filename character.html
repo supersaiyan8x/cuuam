@@ -284,15 +284,11 @@ footer a{color:var(--gold3)}
 .char-slot img{display:block;width:100%;height:100%;object-fit:contain}
 .char-slot:hover{filter:brightness(1.22);transform:translateY(-1px)}
 .char-slot.is-selected{outline:2px solid var(--cinnabar);outline-offset:1px}
-.char-slot__coord{display:none;position:absolute;left:50%;top:-15px;transform:translateX(-50%);padding:1px 3px;border-radius:2px;background:rgba(11,10,9,.86);color:var(--gold3);font-size:9px;white-space:nowrap;pointer-events:none}
-.char-stage.show-coords .char-slot__coord{display:block}
-.char-stage.show-coords .char-scene{outline:1px dashed rgba(232,100,69,.75)}
 .char-rotate{position:absolute;top:76.048%;z-index:4;width:6.543%;height:4.523%;padding:0;border:0;background:transparent;cursor:pointer}
 .char-rotate img{width:100%;height:100%;object-fit:contain}
 .char-rotate--left{left:14.815%}
 .char-rotate--right{left:41.481%}
 .char-nameplate{position:absolute;left:14.815%;top:10.718%;width:36.91%;height:4.354%;z-index:4;background:url('/equip-ui/name-plate.png') center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--font-title);font-size:12px;letter-spacing:.04em;pointer-events:none}
-.char-stage-note{position:absolute;left:2%;bottom:1.5%;z-index:4;margin:0;font-size:11px;color:rgba(247,236,215,.72);text-shadow:0 1px 3px #000}
 .char-panel{min-width:0;padding:14px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);font-size:12px}
 .char-status{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;margin-bottom:10px;border-radius:4px;background:url('/equip-ui/status-strip.png') center/100% 100% no-repeat;color:var(--paper);font-size:11px}
 .char-status span{display:inline-flex;align-items:center;gap:4px}
@@ -316,7 +312,6 @@ footer a{color:var(--gold3)}
   .char-modebar{right:0.987654%}
   .char-mode{flex:1 1 0;width:auto;height:26px}
   .char-nameplate{top:20%}
-  .char-stage-note{display:none}
 }
 
 </style>
@@ -336,11 +331,11 @@ footer a{color:var(--gold3)}
 <main class="char-main">
   <section class="section char-hero">
     <h1>Giao diện nhân vật và trang bị</h1>
-    <p class="lead">Nhân vật ở giữa, các ô trang bị ở bên trái, bảng chỉ số ở bên phải. Chọn chế độ hoặc một ô để xem tương ứng với từng nhóm và tọa độ trên khung giao diện.</p>
+    <p class="lead">Nhân vật ở giữa, các ô trang bị ở bên trái, bảng chỉ số ở bên phải. Chọn chế độ hoặc một ô để xem thông tin tương ứng với từng nhóm.</p>
     <div class="char-tools">
+      <a class="btn" id="homeBtn" href="/">← Quay lại trang chủ</a>
       <label for="schoolPick">Nhân vật:</label>
       <select id="schoolPick"></select>
-      <button class="btn" id="coordBtn" type="button" aria-pressed="false">Hiện tọa độ XML</button>
       <span id="modeHint" aria-live="polite"></span>
     </div>
   </section>
@@ -354,7 +349,6 @@ footer a{color:var(--gold3)}
       <button class="char-rotate char-rotate--left" id="rotateLeft" type="button" title="Xoay trái"><img src="/equip-ui/arrow-left.png" alt=""></button>
       <button class="char-rotate char-rotate--right" id="rotateRight" type="button" title="Xoay phải"><img src="/equip-ui/arrow-right.png" alt=""></button>
       <div class="char-nameplate" id="charNameplate">Võ Đang Phái</div>
-      <p class="char-stage-note">Tọa độ được quy đổi về khung 810×597.</p>
     </div>
     <aside class="char-panel" aria-live="polite">
       <div class="char-status">
@@ -364,7 +358,7 @@ footer a{color:var(--gold3)}
       </div>
       <div class="char-detail" id="charDetail">
         <h3 class="char-detail__title">Chọn một ô trang bị</h3>
-        <p class="char-detail__meta">Thông tin ô, tên lưới và tọa độ XML sẽ hiện tại đây.</p>
+        <p class="char-detail__meta">Thông tin ô và tên lưới sẽ hiện tại đây.</p>
       </div>
       <h3>Thuộc Tính Cơ Bản</h3>
       <div class="char-rows">
@@ -453,7 +447,6 @@ footer a{color:var(--gold3)}
     ['zb','equip','rbtn_1'],['zq','treasure','rbtn_4'],['hz','equip','rbtn_5'],['bl','neigong','rbtn_6'],
     ['lw','neigong','rbtn_8'],['ch','card','rbtn_3'],['sw','suit','rbtn_2'],['tg','treasure','rbtn_9'],['ys','neigong','rbtn_7']
   ];
-  var stage=document.getElementById('charStage');
   var slots=document.getElementById('charSlots');
   var detail=document.getElementById('charDetail');
   var modebar=document.getElementById('charModebar');
@@ -493,12 +486,12 @@ footer a{color:var(--gold3)}
     var m=MODES[current];
     if(selected<0){
       detail.innerHTML='<h3 class="char-detail__title">'+m.label+'</h3>'+
-        '<p class="char-detail__meta">'+m.hint+'<br>Chọn một ô để xem tên, lưới và tọa độ XML.</p>';
+        '<p class="char-detail__meta">'+m.hint+'<br>Chọn một ô để xem tên và lưới.</p>';
       return;
     }
-    var it=m.items[selected],p=m.pos[selected];
+    var it=m.items[selected];
     detail.innerHTML='<h3 class="char-detail__title">'+it[0]+'</h3>'+
-      '<p class="char-detail__meta">Lưới: <b>'+m.grid+'</b><br>Tọa độ khung: x='+p[0]+', y='+p[1]+'</p>'+
+      '<p class="char-detail__meta">Lưới: <b>'+m.grid+'</b></p>'+
       '<p class="char-detail__bonus">'+it[2]+'</p>';
   }
   function render(){
@@ -521,21 +514,14 @@ footer a{color:var(--gold3)}
       b.style.top=(p[1]/597*100)+'%';
       b.style.width=(m.size/810*100)+'%';
       b.style.height=(m.size/597*100)+'%';
-      b.title=it[0]+' · '+m.grid+' · x='+p[0]+', y='+p[1];
+      b.title=it[0]+' · '+m.grid;
       b.setAttribute('aria-label',b.title);
-      b.innerHTML='<img src="/equip-ui/'+it[1]+'" alt="">'+(stage.classList.contains('show-coords')?'<span class="char-slot__coord">'+p[0]+','+p[1]+'</span>':'');
+      b.innerHTML='<img src="/equip-ui/'+it[1]+'" alt="">';
       b.onclick=function(){selected=i;render();};
       slots.appendChild(b);
     });
     renderDetail();
   }
-  document.getElementById('coordBtn').onclick=function(){
-    var on=!stage.classList.contains('show-coords');
-    stage.classList.toggle('show-coords',on);
-    this.setAttribute('aria-pressed',on?'true':'false');
-    this.textContent=on?'Ẩn tọa độ XML':'Hiện tọa độ XML';
-    render();
-  };
   document.getElementById('rotateLeft').onclick=function(){figure.style.transform='scaleX(-1)';};
   document.getElementById('rotateRight').onclick=function(){figure.style.transform='scaleX(1)';};
   applySchool();
