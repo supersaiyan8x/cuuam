@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giao diện nhân vật và trang bị · Cộng Đồng Cửu Âm Chân Kinh</title>
-<meta name="description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh theo form_new_rp_arm.xml: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
+<meta name="description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://ageofwushu.pages.dev/character.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vĩnh Lạc Đại Điển">
 <meta property="og:title" content="Giao diện nhân vật và trang bị · Cộng Đồng Cửu Âm Chân Kinh">
-<meta property="og:description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh theo form_new_rp_arm.xml: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
+<meta property="og:description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
 <meta property="og:url" content="https://ageofwushu.pages.dev/character.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@ageofwushu">
 <meta name="twitter:title" content="Giao diện nhân vật và trang bị · Cộng Đồng Cửu Âm Chân Kinh">
-<meta name="twitter:description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh theo form_new_rp_arm.xml: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
+<meta name="twitter:description" content="Giả lập giao diện nhân vật và trang bị trong Cửu Âm Chân Kinh: trang bị, bảo vật, thẻ, thời trang, nội công và chỉ số.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Vĩnh Lạc Đại Điển","alternateName":"Võ học bảo giám Vĩnh Lạc Đại Điển","url":"https://ageofwushu.pages.dev/","inLanguage":"vi"}</script>
 <style>
 
@@ -305,12 +305,6 @@ footer a{color:var(--gold3)}
 .char-detail__title{margin:0 0 6px;font-family:var(--font-title);font-size:17px;color:var(--gold)}
 .char-detail__meta{margin:0;color:var(--dim);line-height:1.6}
 .char-detail__bonus{margin:6px 0 0;color:var(--gold3)}
-.char-ref{margin-top:22px}
-.char-ref h2{font-family:var(--font-title);color:var(--gold);font-size:22px;margin:0 0 10px}
-.char-ref details{padding:10px 14px;border:1px solid var(--line2);border-radius:6px;background:var(--panel)}
-.char-ref summary{cursor:pointer;color:var(--gold3);font-size:14px}
-.char-ref ul{margin:10px 0 0;padding-left:20px;color:var(--dim);line-height:1.9}
-.char-ref code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--ink);word-break:break-all}
 @media(max-width:1100px){
   .char-layout{grid-template-columns:62px minmax(0,1fr)}
   .char-panel{grid-column:1/-1}
@@ -342,7 +336,7 @@ footer a{color:var(--gold3)}
 <main class="char-main">
   <section class="section char-hero">
     <h1>Giao diện nhân vật và trang bị</h1>
-    <p class="lead">Bản giả lập bám theo cấu trúc <code>form_new_rp_arm.xml</code>: nhân vật ở giữa, các ô trang bị ở bên trái, bảng chỉ số ở bên phải. Chọn chế độ hoặc một ô để xem tương ứng với lưới và tọa độ trong XML.</p>
+    <p class="lead">Nhân vật ở giữa, các ô trang bị ở bên trái, bảng chỉ số ở bên phải. Chọn chế độ hoặc một ô để xem tương ứng với từng nhóm và tọa độ trên khung giao diện.</p>
     <div class="char-tools">
       <label for="schoolPick">Nhân vật:</label>
       <select id="schoolPick"></select>
@@ -360,7 +354,7 @@ footer a{color:var(--gold3)}
       <button class="char-rotate char-rotate--left" id="rotateLeft" type="button" title="Xoay trái"><img src="/equip-ui/arrow-left.png" alt=""></button>
       <button class="char-rotate char-rotate--right" id="rotateRight" type="button" title="Xoay phải"><img src="/equip-ui/arrow-right.png" alt=""></button>
       <div class="char-nameplate" id="charNameplate">Võ Đang Phái</div>
-      <p class="char-stage-note">Tọa độ lấy từ GridsPos / Left / Top của XML gốc, quy đổi về khung 810×597.</p>
+      <p class="char-stage-note">Tọa độ được quy đổi về khung 810×597.</p>
     </div>
     <aside class="char-panel" aria-live="polite">
       <div class="char-status">
@@ -400,23 +394,6 @@ footer a{color:var(--gold3)}
       </div>
     </aside>
   </section>
-  <section class="section char-ref">
-    <h2>Đường dẫn nguồn trong game</h2>
-    <details>
-      <summary>XML, asset và bảng ngôn ngữ được tham chiếu</summary>
-      <ul>
-        <li>Form ngoài: <code>E:\Extractor\skin\res\skin\form_stage_main\form_new_role_info\form_new_role_info.xml</code></li>
-        <li>Chính trang bị: <code>E:\Extractor\skin\res\skin\form_stage_main\form_new_role_info\form_new_rp_arm.xml</code></li>
-        <li>Biến thể một chạm: <code>E:\Extractor\skin\res\skin\form_stage_main\form_new_role_info\form_new_onestep_equip.xml</code></li>
-        <li>Lưới tương tác: <code>equip_grid</code> (15 ô), <code>treasure_grid</code> (10 ô), <code>card_grid</code> (7 ô), <code>suit_grid</code> (4 ô)</li>
-        <li>Khung nhân vật: <code>scenebox_1</code> — Left 8, Top 64, Width 446, Height 534</li>
-        <li>Nền: <code>gui\special\role_new\role_arm\C_sx_bg_2.png</code> → <code>/equip-ui/bg.png</code></li>
-        <li>Ô trống: <code>gui\special\role_new\role_arm\icon_moren.png</code> → <code>/equip-ui/slot-empty.png</code></li>
-        <li>Khung bảo vật: <code>gui\special\role_new\treasure\c_baowu_k.png</code> → <code>/equip-ui/slot-frame.png</code></li>
-        <li>Bảng dịch: <code>E:\Extractor\text\res\text\chineses\interface.idres</code></li>
-      </ul>
-    </details>
-  </section>
 </main>
 <footer>Cộng Đồng Cửu Âm Chân Kinh · <a href="/wiki.html">Wiki võ học</a> · <a href="/hiep-ac.html">Máy tính hiệp-ác</a> · <a href="/character.html">Giao diện nhân vật</a> · <a href="index-backup.html#/">Tài liệu</a></footer>
 <script>
@@ -432,7 +409,7 @@ footer a{color:var(--gold3)}
 (function(){
   var SCHOOLS=[{"name":"Vu Khư","image":"wxrw.webp","weapon":"Tiêu · ám khí · đoản côn"},{"name":"Hình Thiên Thành","image":"xtcrw.webp","weapon":"Quyền · trường phủ · song kiếm"},{"name":"Côn Luân Phái","image":"klrw.webp","weapon":"Cước pháp · song kiếm · cầm"},{"name":"Thiên Sơn Phái","image":"tsrw.webp","weapon":"Song kiếm · đơn kiếm"},{"name":"Minh Giáo","image":"mjrw.webp","weapon":"Cung · loan đao · đoản nhận"},{"name":"Võ Đang Phái","image":"wdrw.webp","weapon":"Đơn kiếm · song kiếm"},{"name":"Thiếu Lâm","image":"slrw.webp","weapon":"Quyền · trường côn"},{"name":"Nga Mi","image":"emrw.webp","weapon":"Quyền · song đoản nhận · đoản nhận"},{"name":"Cái Bang","image":"gbrw.webp","weapon":"Quyền · đoản côn"},{"name":"Quân Tử Đường","image":"jztrw.webp","weapon":"Song kiếm · đơn kiếm · cước pháp"},{"name":"Cẩm Y Vệ","image":"jywrw.webp","weapon":"Đơn đao · quyền · ám khí"},{"name":"Đường Môn","image":"tmrw.webp","weapon":"Ám khí · đoản nhận"},{"name":"Cực Lạc Cốc","image":"jlgrw.webp","weapon":"Song đoản nhận · quyền"},{"name":"Trường Lạc Phường","image":"clfrw.webp","weapon":"Ám khí · đoản côn"},{"name":"Vọng Huy Châu","image":"whzrw.webp","weapon":"Quyền · đơn kiếm"},{"name":"Thiên Nhai Hải Các","image":"tyhgrw.webp","weapon":"Bút · cầm"},{"name":"Tinh Miểu Các","image":"xmgrw.webp","weapon":"Song kiếm · đơn kiếm"},{"name":"Thần Cơ Doanh","image":"sjyrw.webp","weapon":"Đơn đao · thương"},{"name":"Huyết Đao Đường","image":"xdtrw.webp","weapon":"Đao"},{"name":"Tây Sơn Cổ Mộ","image":"xsgmrw.webp","weapon":"Kiếm"},{"name":"Trường Phong Tiêu Cục","image":"cfbjrw.webp","weapon":"Thương"},{"name":"Niệm La Bà","image":"nlbrw.webp","weapon":"Quyền · ám khí · đoản nhận"},{"name":"Hoa Sơn Phái","image":"hsprw.webp","weapon":"Đơn kiếm"},{"name":"Đạt Ma Phái","image":"dmrw.webp","weapon":"Quyền · côn"},{"name":"Ngũ Tiên Giáo","image":"wxjrw.webp","weapon":"Quyền · song hoàn"},{"name":"Thần Thủy Cung","image":"ssgrw.webp","weapon":"Quyền · song đoản nhận"},{"name":"Thanh Y Các","image":"qygrw.webp","weapon":"Song đoản nhận"},{"name":"Thiên Luân Tự","image":"tlsrw.webp","weapon":"Thiền trượng"},{"name":"Di Hoa Cung","image":"yhgrw.webp","weapon":"Hộ chỉ"},{"name":"Kim Châm Thẩm Gia","image":"jzsjrw.webp","weapon":"Kim châm"},{"name":"Bách Thú Trang","image":"bszrw.webp","weapon":"Quyền"},{"name":"Đệ Nhất Hiên","image":"dyxrw.webp","weapon":"Kiếm · ngọc tiêu"},{"name":"Vô Căn Môn","image":"wgmrw.webp","weapon":"Kiếm"},{"name":"Từ Gia Trang","image":"xjzrw.webp","weapon":"Mực thước"}];
   var MODES={
-    equip:{label:'Trang bị',grid:'equip_grid',hint:'15 ô · equip_grid · GridsPos của form_new_rp_arm.xml',size:40,
+    equip:{label:'Trang bị',grid:'equip_grid',hint:'15 ô · equip_grid · mũ, vũ khí, áo, trang sức và các ô phụ',size:40,
       pos:[[10,88],[10,134],[10,180],[10,226],[10,272],[10,318],[10,364],[58,88],[58,134],[58,180],[58,226],[58,272],[58,318],[58,364],[34,411]],
       items:[
         ['Mũ','slot-helmet.png','+86 Ngoại Phòng'],['Vòng cổ','slot-necklace.png','+42 Nội Tức'],['Áo','slot-shirt.png','+184 Ngoại Phòng'],
@@ -441,7 +418,7 @@ footer a{color:var(--gold3)}
         ['Bông tai 1','slot-earring.png','+36 Nội Phòng'],['Bông tai 2','slot-earring.png','+36 Nội Phòng'],['Nhẫn 1','slot-ring.png','+48 Nội công'],
         ['Nhẫn 2','slot-ring.png','+52 Nội công'],['Thú cưỡi','slot-mount.png','+120 Khinh công'],['Mặt nạ','slot-mask.png','+44 Miễn dịch nội công']
       ]},
-    treasure:{label:'Bảo vật',grid:'treasure_grid',hint:'10 ô · treasure_grid · c_baowu_k.png / icon_treasure_back.png',size:44,
+    treasure:{label:'Bảo vật',grid:'treasure_grid',hint:'10 ô · treasure_grid · xếp thành 2 cột, 5 hàng',size:44,
       pos:[[8,86],[56,86],[8,155],[56,155],[8,224],[56,224],[8,293],[56,293],[8,362],[56,362]],
       items:[
         ['Bảo vật 1','slot-frame.png','+240 Tổng thuộc tính'],['Bảo vật 2','slot-frame.png','+318 Tổng thuộc tính'],
@@ -450,7 +427,7 @@ footer a{color:var(--gold3)}
         ['Bảo vật 7','slot-frame.png','+212 Tổng thuộc tính'],['Bảo vật 8','slot-frame.png','+356 Tổng thuộc tính'],
         ['Bảo vật 9','slot-frame.png','+230 Tổng thuộc tính'],['Bảo vật 10','slot-frame.png','+274 Tổng thuộc tính']
       ]},
-    card:{label:'Thẻ PVC',grid:'card_grid',hint:'7 ô · card_grid · ui_card1_title … ui_card8_title',size:44,
+    card:{label:'Thẻ PVC',grid:'card_grid',hint:'7 ô · card_grid · vũ khí, phục sức, thủ sức, yêu sức, bối sức, phi phong, mặt nạ',size:44,
       pos:[[8,86],[8,132],[8,178],[8,224],[8,270],[8,316],[8,362]],
       items:[
         ['Thẻ vũ khí','card-plate.png','Loại hình: Vũ khí'],['Thẻ phục sức','card-plate.png','Loại hình: Phục sức'],
@@ -458,13 +435,13 @@ footer a{color:var(--gold3)}
         ['Bối sức','card-plate.png','Loại hình: Bối sức'],['Phi phong','card-plate.png','Loại hình: Phi phong'],
         ['Mặt nạ','card-plate.png','Loại hình: Mặt nạ']
       ]},
-    suit:{label:'Thời trang',grid:'suit_grid',hint:'4 ô · suit_grid · icon_maozi1 / icon_shangyi1 / icon_xuezi1 / icon_quanshen',size:40,
+    suit:{label:'Thời trang',grid:'suit_grid',hint:'4 ô · suit_grid · mũ, áo, giày và bộ hoàn chỉnh',size:40,
       pos:[[160,528],[206,528],[252,528],[320,528]],
       items:[
         ['Mũ thời trang','suit-hat.png','Trang phục ngoại quan'],['Áo thời trang','suit-shirt.png','Trang phục ngoại quan'],
         ['Giày thời trang','suit-boots.png','Trang phục ngoại quan'],['Bộ hoàn chỉnh','suit-full.png','Kích hoạt hiệu ứng bộ']
       ]},
-    neigong:{label:'Nội công',grid:'groupbox_right',hint:'XML gốc đặt nội công ở bảng chỉ số bên phải; các ô này là bản minh họa',size:44,
+    neigong:{label:'Nội công',grid:'groupbox_right',hint:'Nội công nằm ở bảng chỉ số bên phải; các ô này là bản minh họa',size:44,
       pos:[[10,88],[58,88],[10,155],[58,155],[10,224],[58,224]],
       items:[
         ['Nội công 1','item-frame.png','Uy lực nội công +968'],['Nội công 2','item-frame.png','Miễn dịch nội công +454'],
@@ -521,7 +498,7 @@ footer a{color:var(--gold3)}
     }
     var it=m.items[selected],p=m.pos[selected];
     detail.innerHTML='<h3 class="char-detail__title">'+it[0]+'</h3>'+
-      '<p class="char-detail__meta">Lưới: <b>'+m.grid+'</b><br>Tọa độ khung: x='+p[0]+', y='+p[1]+'<br>Asset: <code>/equip-ui/'+it[1]+'</code></p>'+
+      '<p class="char-detail__meta">Lưới: <b>'+m.grid+'</b><br>Tọa độ khung: x='+p[0]+', y='+p[1]+'</p>'+
       '<p class="char-detail__bonus">'+it[2]+'</p>';
   }
   function render(){
