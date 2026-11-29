@@ -437,13 +437,15 @@ footer a{color:var(--gold3)}
     var d=new Date(iso);
     return isNaN(d.getTime())?'':d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
   }
-  function render(items){
+  var items=[];
+  function render(rows){
+    items=rows.slice(0,10);
     list.textContent='';
     if(!items.length){
       list.appendChild(el('p','comment-empty','Chưa có đánh giá nào. Hãy là người đầu tiên.'));
       return;
     }
-    items.slice(0,10).forEach(function(c){
+    items.forEach(function(c){
       var card=el('article','comment-card');
       var top=el('div','comment-card__top');
       top.appendChild(el('strong','comment-card__name',String(c.name||'Ẩn danh')));
@@ -454,12 +456,31 @@ footer a{color:var(--gold3)}
       list.appendChild(card);
     });
   }
-  function load(){
-    status.textContent='';
+  function merge(incoming){
+    var out=Array.isArray(incoming)?incoming.slice():[];
+    items.forEach(function(c){
+      var found=false;
+      for(var i=0;i<out.length;i++){
+        if(out[i].id&&out[i].id===c.id){found=true;break;}
+      }
+      if(!found) out.push(c);
+    });
+    out.sort(function(a,b){
+      var ka=String(a.createdAt||'')+'|'+String(a.id||'');
+      var kb=String(b.createdAt||'')+'|'+String(b.id||'');
+      return kb.localeCompare(ka);
+    });
+    render(out);
+  }
+  function load(silent){
+    if(!silent) status.textContent='';
     return fetch('/api/comments?limit=10',{cache:'no-store'})
       .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(d){render(Array.isArray(d.comments)?d.comments:[]);})
-      .catch(function(){render([]);status.textContent='Không tải được đánh giá. Vui lòng thử lại sau.';});
+      .then(function(d){merge(Array.isArray(d.comments)?d.comments:[]);})
+      .catch(function(){
+        if(!items.length) render([]);
+        if(!silent) status.textContent='Không tải được đánh giá. Vui lòng thử lại sau.';
+      });
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -480,11 +501,12 @@ footer a{color:var(--gold3)}
       body:JSON.stringify({name:name,rating:rating,text:text,website:website})
     })
       .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();})
-      .then(function(){
+      .then(function(d){
+        merge(d&&d.comment?[d.comment]:[]);
         form.reset();
         btn.disabled=false;
         status.textContent='Đã gửi đánh giá. Cảm ơn bạn!';
-        load();
+        load(true);
       })
       .catch(function(){btn.disabled=false;status.textContent='Gửi chưa thành công. Vui lòng thử lại.';});
   });
