@@ -177,6 +177,23 @@ main{max-width:1180px;margin:0 auto;padding:0 24px 60px}
 .link-list a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);font-size:14px}
 .link-list a:hover{border-color:var(--gold3);color:var(--gold)}
 .link-list a span{color:var(--gold3);font-size:12px}
+.comment-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+.comment-form{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.comment-form label{display:flex;flex-direction:column;gap:6px;color:var(--dim);font-size:12px;letter-spacing:.02em}
+.comment-form input,.comment-form select,.comment-form textarea{width:100%;padding:9px 10px;border:1px solid var(--line2);border-radius:5px;background:var(--bg2);color:var(--ink);font:inherit;font-size:13px}
+.comment-form textarea{min-height:92px;resize:vertical;line-height:1.5}
+.comment-form .btn{align-self:flex-start;margin-top:2px}
+.comment-form .btn:disabled{opacity:.6;cursor:default;transform:none}
+.comment-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.comment-status{min-height:18px;color:var(--gold3);font-size:12px}
+.comment-list{display:flex;flex-direction:column;gap:10px}
+.comment-card{padding:14px 16px;border:1px solid var(--line2);border-radius:8px;background:var(--panel)}
+.comment-card__top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:7px}
+.comment-card__name{color:var(--gold2);font-family:var(--font-title);font-size:15px}
+.comment-card__score{color:var(--cinnabar);font-size:12px;font-weight:700}
+.comment-card__time{margin-left:auto;color:var(--dim);font-size:11px}
+.comment-card__text{margin:0;color:var(--ink);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.comment-empty{margin:0;padding:18px;border:1px dashed var(--line2);border-radius:8px;color:var(--dim);font-size:13px;text-align:center}
 footer{margin-top:60px;padding:24px;text-align:center;border-top:1px solid var(--line2);color:var(--dim);font-size:12px}
 footer a{color:var(--gold3)}
 .visit-counter{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2);color:var(--dim);font-size:12px}
@@ -195,6 +212,7 @@ footer a{color:var(--gold3)}
   .index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sect-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .school-panel{grid-template-columns:220px minmax(0,1fr);align-items:start}
+  .comment-layout{grid-template-columns:1fr}
   .school-painting{grid-column:1/-1;grid-row:1;max-width:560px;margin:0 auto;width:100%}
   .school-list{grid-column:1;grid-row:2;max-height:none}
   .school-cards{grid-column:2;grid-row:2}
@@ -217,6 +235,8 @@ footer a{color:var(--gold3)}
   .hero h1 .hero-title-line{display:block;white-space:nowrap}
   main{padding:0 14px 40px}
   .index-grid,.sect-grid,.link-list{grid-template-columns:1fr}
+  .comment-layout{grid-template-columns:1fr}
+  .comment-card__time{margin-left:0;width:100%}
   .sect-card img{height:170px}
   .school-tabs{gap:16px}
   .school-tabs button{font-size:13px;padding:8px 0 10px}
@@ -278,6 +298,28 @@ footer a{color:var(--gold3)}
       <a href="index-backup.html#/huongdan/napbvip">👑 Nạp VIP <span>Đọc →</span></a>
       <a href="index-backup.html#/updatepb/huyencoupdate">🗞️ Cập nhật huyện cổ <span>Đọc →</span></a>
       <a href="https://discord.gg/C69dgTE29p" target="_blank" rel="noopener">💬 Discord bang hội Phàm Nhân (server Taiwan) <span>Tham gia →</span></a>
+    </div>
+  </section>
+
+  <section class="section" id="comments">
+    <h2>Đánh giá từ cộng đồng</h2>
+    <p class="lead">Chia sẻ trải nghiệm của bạn; 10 đánh giá mới nhất sẽ hiển thị tại đây.</p>
+    <div class="comment-layout">
+      <form class="comment-form" id="commentForm" novalidate>
+        <label>Họ tên<input name="name" type="text" maxlength="40" required placeholder="Tên hiển thị"></label>
+        <label>Điểm đánh giá<select name="rating" required>
+          <option value="5">5 / 5</option>
+          <option value="4">4 / 5</option>
+          <option value="3">3 / 5</option>
+          <option value="2">2 / 5</option>
+          <option value="1">1 / 5</option>
+        </select></label>
+        <label>Nội dung<textarea name="text" maxlength="500" required placeholder="Viết cảm nghĩ của bạn..."></textarea></label>
+        <input class="comment-hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn primary" type="submit">Gửi đánh giá</button>
+        <div class="comment-status" id="commentStatus" role="status" aria-live="polite"></div>
+      </form>
+      <div class="comment-list" id="commentList" aria-live="polite"></div>
     </div>
   </section>
 </main>
@@ -379,6 +421,74 @@ footer a{color:var(--gold3)}
       if(window.__resizeSchoolLeaves) window.__resizeSchoolLeaves();
     });
   });
+})();
+(function(){
+  var form=document.getElementById('commentForm');
+  var list=document.getElementById('commentList');
+  var status=document.getElementById('commentStatus');
+  if(!form||!list||!status) return;
+  function el(tag,cls,text){
+    var node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(text!=null) node.textContent=text;
+    return node;
+  }
+  function day(iso){
+    var d=new Date(iso);
+    return isNaN(d.getTime())?'':d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+  }
+  function render(items){
+    list.textContent='';
+    if(!items.length){
+      list.appendChild(el('p','comment-empty','Chưa có đánh giá nào. Hãy là người đầu tiên.'));
+      return;
+    }
+    items.slice(0,10).forEach(function(c){
+      var card=el('article','comment-card');
+      var top=el('div','comment-card__top');
+      top.appendChild(el('strong','comment-card__name',String(c.name||'Ẩn danh')));
+      top.appendChild(el('span','comment-card__score','★ '+Number(c.rating||0)+'/5'));
+      top.appendChild(el('time','comment-card__time',day(c.createdAt)));
+      card.appendChild(top);
+      card.appendChild(el('p','comment-card__text',String(c.text||'')));
+      list.appendChild(card);
+    });
+  }
+  function load(){
+    status.textContent='';
+    return fetch('/api/comments?limit=10',{cache:'no-store'})
+      .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(d){render(Array.isArray(d.comments)?d.comments:[]);})
+      .catch(function(){render([]);status.textContent='Không tải được đánh giá. Vui lòng thử lại sau.';});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=String(form.elements.name.value||'').trim();
+    var text=String(form.elements.text.value||'').trim();
+    var rating=parseInt(form.elements.rating.value,10);
+    var website=form.elements.website?String(form.elements.website.value||''):'';
+    if(!name||!text||!rating||rating<1||rating>5||website){
+      status.textContent='Kiểm tra lại họ tên, điểm và nội dung.';
+      return;
+    }
+    var btn=form.querySelector('button[type="submit"]');
+    btn.disabled=true;
+    status.textContent='Đang gửi...';
+    fetch('/api/comments',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:name,rating:rating,text:text,website:website})
+    })
+      .then(function(r){if(!r.ok) throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(){
+        form.reset();
+        btn.disabled=false;
+        status.textContent='Đã gửi đánh giá. Cảm ơn bạn!';
+        load();
+      })
+      .catch(function(){btn.disabled=false;status.textContent='Gửi chưa thành công. Vui lòng thử lại.';});
+  });
+  load();
 })();
 (function(){
   var hero=document.querySelector('.hero');
