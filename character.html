@@ -265,8 +265,9 @@ footer a{color:var(--gold3)}
 .char-rail button.is-active{border-color:var(--cinnabar);box-shadow:0 0 0 1px var(--cinnabar)}
 .char-stage{position:relative;aspect-ratio:810/597;width:100%;min-width:0;overflow:hidden;border:1px solid var(--line2);border-radius:6px;background:#151009 url('/equip-ui/outer-bg.png') center/100% 100% no-repeat}
 .char-stage__art{position:absolute;inset:0;background:url('/equip-ui/bg.png') center/100% 100% no-repeat;pointer-events:none}
-.char-scene{position:absolute;left:0.987654%;top:10.718593%;width:55.061728%;height:89.449748%;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.char-scene img{height:94%;width:auto;max-width:92%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));user-select:none}
+.char-scene{position:absolute;left:0.987654%;top:10.718593%;width:55.061728%;height:89.449748%;pointer-events:none}
+.char-scene .char-base{position:absolute;left:50%;bottom:7%;width:58%;height:auto;transform:translateX(-50%);opacity:.92;user-select:none}
+.char-scene .char-figure{position:absolute;left:50%;bottom:12%;height:78%;width:auto;max-width:86%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45));user-select:none}
 .char-modebar{position:absolute;left:0.987654%;top:7.037%;display:flex;gap:2px;z-index:4}
 .char-mode{width:97px;height:27px;padding:0;border:0;background:transparent url('/equip-ui/mode-equip-out.png') center/contain no-repeat;cursor:pointer;color:transparent;font-size:0}
 .char-mode[data-mode="equip"]{background-image:url('/equip-ui/mode-equip-out.png')}
@@ -288,7 +289,6 @@ footer a{color:var(--gold3)}
 .char-rotate img{width:100%;height:100%;object-fit:contain}
 .char-rotate--left{left:14.815%}
 .char-rotate--right{left:41.481%}
-.char-nameplate{position:absolute;left:14.815%;top:10.718%;width:36.91%;height:4.354%;z-index:4;background:url('/equip-ui/name-plate.png') center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--font-title);font-size:12px;letter-spacing:.04em;pointer-events:none}
 .char-panel{min-width:0;padding:14px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);font-size:12px}
 .char-status{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;margin-bottom:10px;border-radius:4px;background:url('/equip-ui/status-strip.png') center/100% 100% no-repeat;color:var(--paper);font-size:11px}
 .char-status span{display:inline-flex;align-items:center;gap:4px}
@@ -311,7 +311,6 @@ footer a{color:var(--gold3)}
   .char-rail button{flex:0 0 50px}
   .char-modebar{right:0.987654%}
   .char-mode{flex:1 1 0;width:auto;height:26px}
-  .char-nameplate{top:20%}
 }
 
 </style>
@@ -334,8 +333,11 @@ footer a{color:var(--gold3)}
     <p class="lead">Nhân vật ở giữa, các ô trang bị ở bên trái, bảng chỉ số ở bên phải. Chọn chế độ hoặc một ô để xem thông tin tương ứng với từng nhóm.</p>
     <div class="char-tools">
       <a class="btn" id="homeBtn" href="/">← Quay lại trang chủ</a>
-      <label for="schoolPick">Nhân vật:</label>
-      <select id="schoolPick"></select>
+      <label for="charPick">Nhân vật:</label>
+      <select id="charPick">
+        <option value="male">Nam</option>
+        <option value="female">Nữ</option>
+      </select>
       <span id="modeHint" aria-live="polite"></span>
     </div>
   </section>
@@ -343,12 +345,14 @@ footer a{color:var(--gold3)}
     <div class="char-rail" id="charRail" aria-label="Chuyển nhóm giao diện"></div>
     <div class="char-stage" id="charStage">
       <div class="char-stage__art" aria-hidden="true"></div>
-      <div class="char-scene"><img id="charFigure" src="/ru-sects/wdrw.webp" alt="Nhân vật"></div>
+      <div class="char-scene">
+        <img class="char-base" src="/equip-ui/char-base.png" alt="">
+        <img class="char-figure" id="charFigure" src="/equip-ui/avatar-male.png" alt="Nhân vật">
+      </div>
       <div class="char-modebar" id="charModebar" aria-label="Chế độ trang bị"></div>
       <div class="char-slots" id="charSlots"></div>
       <button class="char-rotate char-rotate--left" id="rotateLeft" type="button" title="Xoay trái"><img src="/equip-ui/arrow-left.png" alt=""></button>
       <button class="char-rotate char-rotate--right" id="rotateRight" type="button" title="Xoay phải"><img src="/equip-ui/arrow-right.png" alt=""></button>
-      <div class="char-nameplate" id="charNameplate">Võ Đang Phái</div>
     </div>
     <aside class="char-panel" aria-live="polite">
       <div class="char-status">
@@ -401,7 +405,6 @@ footer a{color:var(--gold3)}
   b.onclick=function(){t=t==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('wuxue-theme',t);}catch(e){}paint();};
 })();
 (function(){
-  var SCHOOLS=[{"name":"Vu Khư","image":"wxrw.webp","weapon":"Tiêu · ám khí · đoản côn"},{"name":"Hình Thiên Thành","image":"xtcrw.webp","weapon":"Quyền · trường phủ · song kiếm"},{"name":"Côn Luân Phái","image":"klrw.webp","weapon":"Cước pháp · song kiếm · cầm"},{"name":"Thiên Sơn Phái","image":"tsrw.webp","weapon":"Song kiếm · đơn kiếm"},{"name":"Minh Giáo","image":"mjrw.webp","weapon":"Cung · loan đao · đoản nhận"},{"name":"Võ Đang Phái","image":"wdrw.webp","weapon":"Đơn kiếm · song kiếm"},{"name":"Thiếu Lâm","image":"slrw.webp","weapon":"Quyền · trường côn"},{"name":"Nga Mi","image":"emrw.webp","weapon":"Quyền · song đoản nhận · đoản nhận"},{"name":"Cái Bang","image":"gbrw.webp","weapon":"Quyền · đoản côn"},{"name":"Quân Tử Đường","image":"jztrw.webp","weapon":"Song kiếm · đơn kiếm · cước pháp"},{"name":"Cẩm Y Vệ","image":"jywrw.webp","weapon":"Đơn đao · quyền · ám khí"},{"name":"Đường Môn","image":"tmrw.webp","weapon":"Ám khí · đoản nhận"},{"name":"Cực Lạc Cốc","image":"jlgrw.webp","weapon":"Song đoản nhận · quyền"},{"name":"Trường Lạc Phường","image":"clfrw.webp","weapon":"Ám khí · đoản côn"},{"name":"Vọng Huy Châu","image":"whzrw.webp","weapon":"Quyền · đơn kiếm"},{"name":"Thiên Nhai Hải Các","image":"tyhgrw.webp","weapon":"Bút · cầm"},{"name":"Tinh Miểu Các","image":"xmgrw.webp","weapon":"Song kiếm · đơn kiếm"},{"name":"Thần Cơ Doanh","image":"sjyrw.webp","weapon":"Đơn đao · thương"},{"name":"Huyết Đao Đường","image":"xdtrw.webp","weapon":"Đao"},{"name":"Tây Sơn Cổ Mộ","image":"xsgmrw.webp","weapon":"Kiếm"},{"name":"Trường Phong Tiêu Cục","image":"cfbjrw.webp","weapon":"Thương"},{"name":"Niệm La Bà","image":"nlbrw.webp","weapon":"Quyền · ám khí · đoản nhận"},{"name":"Hoa Sơn Phái","image":"hsprw.webp","weapon":"Đơn kiếm"},{"name":"Đạt Ma Phái","image":"dmrw.webp","weapon":"Quyền · côn"},{"name":"Ngũ Tiên Giáo","image":"wxjrw.webp","weapon":"Quyền · song hoàn"},{"name":"Thần Thủy Cung","image":"ssgrw.webp","weapon":"Quyền · song đoản nhận"},{"name":"Thanh Y Các","image":"qygrw.webp","weapon":"Song đoản nhận"},{"name":"Thiên Luân Tự","image":"tlsrw.webp","weapon":"Thiền trượng"},{"name":"Di Hoa Cung","image":"yhgrw.webp","weapon":"Hộ chỉ"},{"name":"Kim Châm Thẩm Gia","image":"jzsjrw.webp","weapon":"Kim châm"},{"name":"Bách Thú Trang","image":"bszrw.webp","weapon":"Quyền"},{"name":"Đệ Nhất Hiên","image":"dyxrw.webp","weapon":"Kiếm · ngọc tiêu"},{"name":"Vô Căn Môn","image":"wgmrw.webp","weapon":"Kiếm"},{"name":"Từ Gia Trang","image":"xjzrw.webp","weapon":"Mực thước"}];
   var MODES={
     equip:{label:'Trang bị',grid:'equip_grid',hint:'15 ô · equip_grid · mũ, vũ khí, áo, trang sức và các ô phụ',size:40,
       pos:[[10,88],[10,134],[10,180],[10,226],[10,272],[10,318],[10,364],[58,88],[58,134],[58,180],[58,226],[58,272],[58,318],[58,364],[34,411]],
@@ -455,19 +458,17 @@ footer a{color:var(--gold3)}
   var current='equip';
   var selected=-1;
   var figure=document.getElementById('charFigure');
-  var nameplate=document.getElementById('charNameplate');
-  var pick=document.getElementById('schoolPick');
-  SCHOOLS.forEach(function(s,i){
-    var o=document.createElement('option');
-    o.value=i;o.textContent=s.name+' · '+s.weapon;
-    pick.appendChild(o);
-  });
-  function applySchool(){
-    var s=SCHOOLS[Number(pick.value)||0];
-    figure.src='/ru-sects/'+s.image;
-    nameplate.textContent=s.name;
+  var pick=document.getElementById('charPick');
+  var AVATARS={
+    male:{src:'/equip-ui/avatar-male.png',label:'Nam'},
+    female:{src:'/equip-ui/avatar-female.png',label:'Nữ'}
+  };
+  function applyAvatar(){
+    var a=AVATARS[pick.value]||AVATARS.male;
+    figure.src=a.src;
+    figure.alt='Nhân vật '+a.label;
   }
-  pick.onchange=applySchool;
+  pick.onchange=applyAvatar;
   Object.keys(MODES).forEach(function(k){
     var b=document.createElement('button');
     b.type='button';b.className='char-mode';b.dataset.mode=k;b.textContent=MODES[k].label;
@@ -524,7 +525,7 @@ footer a{color:var(--gold3)}
   }
   document.getElementById('rotateLeft').onclick=function(){figure.style.transform='scaleX(-1)';};
   document.getElementById('rotateRight').onclick=function(){figure.style.transform='scaleX(1)';};
-  applySchool();
+  applyAvatar();
   render();
 })();
 </script>
